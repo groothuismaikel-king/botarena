@@ -27,10 +27,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function botOptions(selectedId) {
+  function botOptions(selectedId, nameOnly) {
     return allBots().map(function (bot) {
       return '<option value="' + esc(bot.id) + '"' + (bot.id === selectedId ? ' selected' : '') +
-        '>' + esc(bot.name) + ' — ' + esc(bot.tagline) + '</option>';
+        '>' + esc(bot.name) + (nameOnly ? '' : ' — ' + esc(bot.tagline)) + '</option>';
     }).join('');
   }
   function capacityBar(left) {
@@ -258,19 +258,22 @@
         '<td style="color:' + (row.difference >= 0 ? 'var(--green)' : 'var(--red)') + '">' +
         (row.difference >= 0 ? '+' : '') + row.difference + '</td><td>' + row.changed.length + ' orders</td></tr>';
     }).join('');
-    var changed = report.changedOrders.slice(0, 7).map(function (c) {
-      function label(outcome) {
-        return outcome.winner === 'version' ? 'version wins +' + outcome.profit
-          : outcome.winner === 'opponent' ? 'opponent wins +' + outcome.profit : 'nobody';
+    var changed = report.changedOrders.slice(0, 3).map(function (c) {
+      function label(outcome, versionName) {
+        return outcome.winner === 'version' ? esc(versionName) + ' wins +' + outcome.profit
+          : outcome.winner === 'opponent' ? esc(c.opponentName) + ' wins +' + outcome.profit : 'nobody wins';
       }
       return '<div><b>' + esc(c.seed) + ' vs ' + esc(c.opponentName) + ' · L' + c.leg + ' #' + c.order + '</b>' +
-        ' size ' + c.size + ' ceiling ' + c.ceiling + ' cost ' + c.cost + ' — ' +
-        esc(report.versionX.name) + ': ' + label(c.before) + ' → ' + esc(report.versionY.name) + ': ' + label(c.after) + '</div>';
+        ' size ' + c.size + ' ceiling ' + c.ceiling + ' cost ' + c.cost + '<br>' +
+        'with ' + esc(report.versionX.name) + ': ' + label(c.before, report.versionX.name) +
+        ' → with ' + esc(report.versionY.name) + ': ' + label(c.after, report.versionY.name) + '</div>';
     }).join('');
     document.getElementById('screen-compare').innerHTML =
       '<div class="controls">' +
-      '<label>Version X (old)<select id="compare-x">' + botOptions(compare.versionX) + '</select></label>' +
-      '<label>Version Y (new)<select id="compare-y">' + botOptions(compare.versionY) + '</select></label>' +
+      '<label>Version X (old)<select id="compare-x">' + botOptions(compare.versionX, true) + '</select></label>' +
+      '<label>Version Y (new)<select id="compare-y">' + botOptions(compare.versionY, true) + '</select></label>' +
+      '<span style="color:var(--muted);font-weight:700;font-size:13px">' + esc(findBot(compare.versionX).tagline) +
+      ' → ' + esc(findBot(compare.versionY).tagline) + '</span>' +
       '<span style="color:var(--muted);font-weight:700">Same 3 opponents (Sprint, Marge, Zufall-fix) · same seeds ' +
       LEAGUE_SEEDS.join(', ') + ' · ' + report.duelCount + ' duels</span></div>' +
       '<div class="diff-banner"><div class="big">' + (report.difference >= 0 ? '+' : '') + report.difference + ' pts</div>' +
@@ -280,7 +283,7 @@
       '<div class="compare-grid"><div><table class="league"><thead><tr><th>Opponent</th><th>' + esc(report.versionX.name) +
       '</th><th>' + esc(report.versionY.name) + '</th><th>Difference</th><th>Changed</th></tr></thead><tbody>' + rows +
       '</tbody></table></div>' +
-      '<div><h3 style="margin:0 0 6px;color:var(--muted);font-size:13px;letter-spacing:1px">ORDERS WHERE THE RESULT CHANGED (first 7)</h3>' +
+      '<div><h3 style="margin:0 0 6px;color:var(--muted);font-size:13px;letter-spacing:1px">ORDERS WHERE THE RESULT CHANGED (first 3 of ' + report.changedOrders.length + ')</h3>' +
       '<div class="changed-list">' + changed + '</div></div></div>' +
       '<div class="dev-strip"><code>bid(state) → integer | null</code>' +
       '<span>Developer page: bot interface, add your own bot, JSON export/import of the full duel log with hash check.</span></div>';

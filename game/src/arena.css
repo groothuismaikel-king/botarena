@@ -175,7 +175,7 @@ table.league tr.champion td { background: rgba(255, 176, 46, .13); }
   border: 2px solid var(--violet); border-radius: 14px; padding: 10px 16px; margin-bottom: 10px; }
 .diff-banner .big { font-size: 38px; font-weight: 900; color: var(--green); line-height: 1; }
 .diff-banner .vs { font-size: 19px; font-weight: 800; }
-.changed-list { max-height: 150px; overflow: auto; font-size: 14px; font-weight: 600; }
+.changed-list { max-height: 168px; overflow: auto; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
 .changed-list div { padding: 4px 8px; border-bottom: 1px solid #22335c; }
 .changed-list b { color: var(--amber); }
 .dev-strip { margin-top: 10px; background: #0d1528; border: 1px dashed var(--cyan);
