@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — sealed-bid duel arena for autonomous bots</title>
+<meta name="description" content="BotArena: 30 sealed-bid delivery orders, played twice with seats swapped. Deterministic, replayable duels between autonomous bidding bots.">
+<link rel="stylesheet" href="src/arena.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">⚔</div>
+    <div>
+      <h1>BOT<span>ARENA</span></h1>
+      <p class="tagline">Bid low enough to win. High enough to profit. Capacity is life.</p>
+    </div>
+  </div>
+  <div class="rules-strip" aria-label="Duel rules">
+    <div><strong>30</strong><small>orders ×2 legs</small></div>
+    <div><strong>24</strong><small>capacity / leg</small></div>
+    <div><strong>3</strong><small>pts cost / unit</small></div>
+    <div><strong>8–28</strong><small>price ceiling</small></div>
+    <div><strong>6</strong><small>reference bots</small></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="BotArena screens">
+  <button role="tab" data-screen="arena" class="tab active">⚔ Arena · live duel</button>
+  <button role="tab" data-screen="replay" class="tab">↺ Replay</button>
+  <button role="tab" data-screen="leaderboard" class="tab">🏆 Leaderboard</button>
+  <button role="tab" data-screen="compare" class="tab">⇄ Version comparison</button>
+  <button role="tab" data-screen="developer" class="tab">&lt;/&gt; Developer</button>
+</nav>
+
+<main id="app">
+  <section id="screen-arena" class="screen active" aria-label="Arena live duel"></section>
+  <section id="screen-replay" class="screen" aria-label="Replay"></section>
+  <section id="screen-leaderboard" class="screen" aria-label="Leaderboard"></section>
+  <section id="screen-compare" class="screen" aria-label="Version comparison"></section>
+  <section id="screen-developer" class="screen" aria-label="Developer page"></section>
+</main>
+
+<footer class="footbar">
+  <span>Sealed bids · lowest valid bid wins · ties → seat A (fixed) · winner spends capacity, earns bid − cost · same seed + same bots = identical log</span>
+  <span class="foot-hash" id="foot-hash"></span>
+</footer>
+
+<script src="src/engine-duel-rules.js"></script>
+<script src="src/bots-reference.js"></script>
+<script src="src/leaderboard-round-robin.js"></script>
+<script src="src/compare-versions.js"></script>
+<script src="src/replay-export-import.js"></script>
+<script src="src/ui-arena-screens.js"></script>
+</body>
+</html>
